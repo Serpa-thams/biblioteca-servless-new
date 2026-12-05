@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca do Bairro</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin-bottom: 0.75rem; }
+    input { display: block; width: 100%; box-sizing: border-box; padding: 0.5rem; margin-top: 0.25rem; }
+    button { padding: 0.5rem 1rem; }
+    #erro { color: #b00020; border: 1px solid #b00020; padding: 0.75rem; }
+  </style>
+</head>
+<body>
+  <h1>Biblioteca do Bairro</h1>
+
+  <form id="formulario">
+    <label>Título
+      <input id="titulo" name="titulo" required>
+    </label>
+    <label>Autor
+      <input id="autor" name="autor" required>
+    </label>
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <p id="erro" role="alert" hidden></p>
+
+  <h2>Acervo</h2>
+  <p id="situacao">Carregando...</p>
+  <ul id="livros"></ul>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
