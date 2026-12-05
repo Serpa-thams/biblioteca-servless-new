@@ -4,32 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Biblioteca do Bairro</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
-    label { display: block; margin-bottom: 0.75rem; }
-    input { display: block; width: 100%; box-sizing: border-box; padding: 0.5rem; margin-top: 0.25rem; }
-    button { padding: 0.5rem 1rem; }
-    #erro { color: #b00020; border: 1px solid #b00020; padding: 0.75rem; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Biblioteca do Bairro</h1>
+  <header class="topo">
+    <h1>Biblioteca do Bairro</h1>
+    <p>O acervo compartilhado da vizinhança.</p>
+  </header>
 
-  <form id="formulario">
-    <label>Título
-      <input id="titulo" name="titulo" required>
-    </label>
-    <label>Autor
-      <input id="autor" name="autor" required>
-    </label>
-    <button type="submit">Cadastrar</button>
-  </form>
+  <main>
+    <section class="cartao">
+      <h2>Cadastrar livro</h2>
+      <form id="formulario">
+        <label>Título
+          <input id="titulo" name="titulo" placeholder="Ex.: Dom Casmurro" autocomplete="off" required>
+        </label>
+        <label>Autor
+          <input id="autor" name="autor" placeholder="Ex.: Machado de Assis" autocomplete="off" required>
+        </label>
+        <button type="submit">Cadastrar</button>
+      </form>
+    </section>
 
-  <p id="erro" role="alert" hidden></p>
+    <p id="erro" role="alert" hidden></p>
 
-  <h2>Acervo</h2>
-  <p id="situacao">Carregando...</p>
-  <ul id="livros"></ul>
+    <section class="cartao">
+      <div class="cabecalho-lista">
+        <h2>Acervo</h2>
+        <span id="contador" class="contador" hidden></span>
+      </div>
+      <p id="situacao" role="status">Carregando...</p>
+      <ul id="livros"></ul>
+    </section>
+  </main>
 
   <script src="config.js"></script>
   <script src="app.js"></script>

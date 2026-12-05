@@ -2,6 +2,7 @@ const formulario = document.getElementById("formulario");
 const botao = formulario.querySelector("button");
 const areaErro = document.getElementById("erro");
 const situacao = document.getElementById("situacao");
+const contador = document.getElementById("contador");
 const lista = document.getElementById("livros");
 
 function mostrarErro(contexto, erro) {
@@ -25,6 +26,18 @@ async function chamarApi(caminho, opcoes) {
   return resposta.json();
 }
 
+// Monta o bloco de texto de um item: título em destaque e detalhe abaixo.
+function criarInfo(titulo, detalhe) {
+  const info = document.createElement("div");
+  info.className = "info";
+  const forte = document.createElement("strong");
+  forte.textContent = titulo;
+  const linha = document.createElement("span");
+  linha.textContent = detalhe;
+  info.append(forte, linha);
+  return info;
+}
+
 async function carregarLivros() {
   situacao.textContent = "Carregando...";
   situacao.hidden = false;
@@ -32,12 +45,17 @@ async function carregarLivros() {
     const livros = await chamarApi("/livros");
     lista.replaceChildren(...livros.map((livro) => {
       const item = document.createElement("li");
-      item.textContent = `${livro.titulo}, de ${livro.autor}`;
+      item.append(criarInfo(livro.titulo, livro.autor));
       return item;
     }));
     situacao.textContent = "Nenhum livro cadastrado.";
     situacao.hidden = livros.length > 0;
+    contador.textContent = `${livros.length} ${livros.length === 1 ? "livro" : "livros"}`;
+    contador.hidden = false;
   } catch (erro) {
+    contador.hidden = true;
+    lista.replaceChildren();
+    situacao.hidden = false;
     situacao.textContent = "Não foi possível carregar o acervo.";
     mostrarErro("Erro ao listar os livros", erro);
   }
@@ -46,7 +64,9 @@ async function carregarLivros() {
 formulario.addEventListener("submit", async (evento) => {
   evento.preventDefault();
   limparErro();
+  const rotulo = botao.textContent;
   botao.disabled = true;
+  botao.textContent = "Enviando...";
   try {
     await chamarApi("/livros", {
       method: "POST",
@@ -62,6 +82,7 @@ formulario.addEventListener("submit", async (evento) => {
     mostrarErro("Erro ao cadastrar o livro", erro);
   } finally {
     botao.disabled = false;
+    botao.textContent = rotulo;
   }
 });
 
