@@ -10,6 +10,16 @@ provider:
   timeout: 15
   environment:
     TABELA_LIVROS: ${self:service}-${sls:stage}-livros
+  # CORS: só a página da Vercel pode chamar a API pelo navegador
+  httpApi:
+    cors:
+      allowedOrigins:
+        - https://biblioteca-servless-new-frontend.vercel.app
+      allowedMethods:
+        - GET
+        - POST
+      allowedHeaders:
+        - Content-Type
   # Permissão mínima: só PutItem e Scan, só na tabela de livros
   iam:
     role:
