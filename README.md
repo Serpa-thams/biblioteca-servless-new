@@ -4,6 +4,21 @@ Cadastro e listagem de livros que roda na AWS sem servidor para administrar. Pro
 
 **Página publicada:** https://biblioteca-servless-new-frontend.vercel.app
 
+> **API desligada.** Para evitar custos com chamadas abusivas, as funções Lambda estão com
+> `reservedConcurrency: 0`, o que impede qualquer execução. A página continua abrindo, mas a lista
+> e o cadastro mostram erro, porque a API responde `503 Service Unavailable`. A tabela e os dados
+> continuam guardados, e o endereço da API não muda. Para religar, basta reverter o commit
+> "Desliga as Lambdas (reservedConcurrency: 0)" e fazer push: a esteira publica de novo.
+
+## Telas
+
+Capturas da interface com dados de exemplo, em computador (tema claro) e celular (tema escuro):
+
+<p>
+  <img src="docs/tela-desktop.png" alt="Página no computador, tema claro" width="560">
+  <img src="docs/tela-celular.png" alt="Página no celular, tema escuro" width="220">
+</p>
+
 ## Tecnologias
 
 - Java 21 puro, em funções AWS Lambda
