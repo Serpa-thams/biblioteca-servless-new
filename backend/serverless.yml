@@ -36,18 +36,21 @@ package:
 
 functions:
   ola:
+    reservedConcurrency: 0  # desligada: 0 impede qualquer execução
     handler: br.com.biblioteca.OlaHandler::handleRequest
     events:
       - httpApi:
           method: GET
           path: /ola
   cadastrarLivro:
+    reservedConcurrency: 0  # desligada: 0 impede qualquer execução
     handler: br.com.biblioteca.CadastrarLivroHandler::handleRequest
     events:
       - httpApi:
           method: POST
           path: /livros
   listarLivros:
+    reservedConcurrency: 0  # desligada: 0 impede qualquer execução
     handler: br.com.biblioteca.ListarLivrosHandler::handleRequest
     events:
       - httpApi:
